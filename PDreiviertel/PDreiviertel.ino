@@ -31,7 +31,7 @@ float maxValue = 0.002; /// NOch ein define bauen!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 
 float calibratedOffset = 2638;
-float calibratedScalingFactor = 0.00000045855;
+float calibratedScalingFactor = 0.0000004594017;
 float blancedOffset = 0;
 int modeNbr = 1;
 
@@ -158,7 +158,11 @@ void loop() {
     lastDrawTime = now;
 
     long avRaw = getFilteredAverage();
+    Serial.println("avRaw: ");
+    Serial.println(avRaw);
     float mvPerV = calculateMvPerV(values[(currentIndex - 1 + storageSize) % storageSize] - calibratedOffset - blancedOffset);
+       Serial.println("mvPerV: ");
+       Serial.println(mvPerV);
     float avMvPerV = calculateMvPerV(avRaw - calibratedOffset - blancedOffset);
     double TrimR = calculateTrimR(avMvPerV);
     float promil = calculatePromil(abs(TrimR));

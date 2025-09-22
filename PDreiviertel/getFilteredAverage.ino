@@ -1,6 +1,6 @@
 float getFilteredAverage() {
-  int count = 5;
-  int recentValues[5];
+  int count = 100;
+  int recentValues[count];
 
   // Letzte 5 Werte holen (mit Ringpuffer-Logik)
   for (int i = 0; i < count; i++) {
@@ -23,7 +23,7 @@ float getFilteredAverage() {
   int filteredSum = sum - minVal - maxVal;
 
   // Mittelwert aus 3 Werten berechnen
-  float average = filteredSum / 3.0;
+  float average = filteredSum / (float)(count-2);
 
   return average;
 }
